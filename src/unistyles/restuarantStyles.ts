@@ -155,8 +155,11 @@ export const searchStyles = StyleSheet.create(({ colors }) => ({
     paddingTop: 15,
     paddingBottom: 20,
   },
+  marginBottom: {
+    marginBottom: 12,
+  },
   padding: {
-    padding: 10,
+    padding: 16,
   },
   rollingText: {
     opacity: 0.6,

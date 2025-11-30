@@ -30,7 +30,7 @@ export const tabStyles = StyleSheet.create(({ colors, fonts, device }) => ({
     height: '60%',
     width: 1,
     position: 'absolute',
-    left: '55%',
+    left: '50%',
     borderRadius: 20,
     opacity: 0.2,
     backgroundColor: colors.lightText,
@@ -39,6 +39,7 @@ export const tabStyles = StyleSheet.create(({ colors, fonts, device }) => ({
     justifyContent: 'center',
     alignItems: 'center',
     flexDirection: 'row',
+    flex: 1,
   },
   focusedTabItem: {
     borderBottomWidth: 2,
@@ -53,8 +54,8 @@ export const tabStyles = StyleSheet.create(({ colors, fonts, device }) => ({
     width: '15%',
   },
   groceryLogoContainer: {
-    justifyContent: 'flex-end',
-    alignItems: 'flex-end',
+    // justifyContent: 'flex-end',
+    // alignItems: 'flex-end',
     width: '12%',
     overflow: 'hidden',
     backgroundColor: '#F7CB46',

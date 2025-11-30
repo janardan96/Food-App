@@ -1,3 +1,4 @@
+/* eslint-disable react-native/no-inline-styles */
 import { View } from 'react-native';
 import React from 'react';
 import { BottomTabBarProps } from '@react-navigation/bottom-tabs';
@@ -17,12 +18,14 @@ import {
   LiveTabIcon,
   ReorderTabIcon,
 } from './TabIcon';
+import { useAppSelector } from '@states/reduxHook';
+import CartHOC from '@features/checkout/CartHOC';
 
 const CustomTabBar = (props: BottomTabBarProps) => {
   const { state, navigation } = props;
-  console.log({ props });
+  console.log({ state });
   const { scrollY } = useSharedState();
-
+  const isVegMode = useAppSelector(state => state.user.isVegMode);
   const bottom = useSafeAreaInsets();
 
   //   const {  } = useUnistyles();
@@ -44,8 +47,8 @@ const CustomTabBar = (props: BottomTabBarProps) => {
   });
 
   const indicatorStyle = useAnimatedStyle(() => {
-    const baseLeft = 10;
-    let slideValue = state.index == 3 ? 0.23 : 0.24;
+    const baseLeft = 15;
+    let slideValue = state.index == 3 ? 0.26 : 0.255;
     return {
       left: withTiming(baseLeft + state.index * screenWidth * slideValue),
     };
@@ -53,6 +56,7 @@ const CustomTabBar = (props: BottomTabBarProps) => {
 
   return (
     <>
+      {!isLiveTabFocused && <CartHOC />}
       <Animated.View
         style={[
           styles.tabBarContainer,
@@ -109,7 +113,35 @@ const CustomTabBar = (props: BottomTabBarProps) => {
               </ScalePress>
             );
           })}
+          <View style={styles.verticalLine} />
         </View>
+
+        <Animated.View
+          style={[
+            styles.slidingIndicator,
+            indicatorStyle,
+            {
+              backgroundColor: isLiveTabFocused
+                ? '#fff'
+                : isVegMode
+                ? Colors.active
+                : Colors.primary,
+            },
+          ]}
+        />
+
+        {/* <TouchableOpacity
+          activeOpacity={0.8}
+          style={styles.groceryLogoContainer}
+          onPress={() => {
+            Alert.alert('Learning Grocery');
+          }}
+        >
+          <Image
+            source={require('@assets/icons/grocery.png')}
+            style={styles.groceryLogo}
+          />
+        </TouchableOpacity> */}
       </Animated.View>
     </>
   );

@@ -12,6 +12,7 @@ import { Colors } from '@unistyles/Constants';
 import { memo } from 'react';
 import { Image, TextStyle, View, ViewStyle } from 'react-native';
 import { RFValue } from 'react-native-responsive-fontsize';
+import { useAppSelector } from '@states/reduxHook';
 
 interface TabProps {
   name: string;
@@ -29,6 +30,8 @@ const styles = {
 const tabStyles: ViewStyle = {
   justifyContent: 'center',
   alignItems: 'center',
+  width: 70,
+  height: 70,
 };
 
 const textStyleInActive: TextStyle = {
@@ -38,11 +41,13 @@ const textStyleInActive: TextStyle = {
   fontSize: RFValue(9.5),
 };
 
-const textStyleActive: TextStyle = {
-  textAlign: 'center',
-  marginTop: 4,
-  color: Colors.active,
-  fontSize: RFValue(9.5),
+const textStyleActive = (isVegMode: boolean, name: string): TextStyle => {
+  return {
+    textAlign: 'center',
+    marginTop: 4,
+    color: isVegMode && name !== 'Live' ? Colors.active : Colors.primary,
+    fontSize: RFValue(9.5),
+  };
 };
 
 const TabIcon = memo(({ name }: TabProps) => {
@@ -66,7 +71,7 @@ const TabIcon = memo(({ name }: TabProps) => {
 });
 
 const TabIconFocused = memo(({ name }: TabProps) => {
-  const isVegMode = true;
+  const isVegMode = useAppSelector(state => state.user.isVegMode);
   return (
     <View style={tabStyles}>
       <Image
@@ -91,7 +96,7 @@ const TabIconFocused = memo(({ name }: TabProps) => {
           },
         ]}
       />
-      <CustomText style={textStyleActive}>{name}</CustomText>
+      <CustomText style={textStyleActive(isVegMode, name)}>{name}</CustomText>
     </View>
   );
 });
