@@ -1,4 +1,4 @@
-import { View, Pressable } from 'react-native';
+import { View, Pressable, Platform } from 'react-native';
 import React, { useState } from 'react';
 import { homeStyles } from '@unistyles/homeStyles';
 import CustomText from '@components/global/CustomText';
@@ -13,7 +13,12 @@ const ExploreSection = () => {
   const styles = homeStyles;
   return (
     <View style={styles.topHidingContainer}>
-      <View style={styles.flexRowCenter}>
+      <View
+        style={[
+          styles.flexRowCenter,
+          { paddingTop: Platform.OS === 'android' ? 20 : 0 },
+        ]}
+      >
         <Pressable
           style={styles.leftTab(tabSelected === 1)}
           onPress={() => {

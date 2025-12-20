@@ -1,11 +1,4 @@
-import {
-  View,
-  Text,
-  StyleSheet,
-  Platform,
-  Modal,
-  TouchableOpacity,
-} from 'react-native';
+import { View, Text, StyleSheet, Modal, TouchableOpacity } from 'react-native';
 import React, { forwardRef, useImperativeHandle, useState } from 'react';
 import { screenHeight } from '@unistyles/Constants';
 import { BlurView } from '@react-native-community/blur';
@@ -32,9 +25,7 @@ const CustomModal = forwardRef((props, ref) => {
       animationType="slide"
       onRequestClose={() => setVisible(false)}
     >
-      {Platform.OS === 'ios' && (
-        <BlurView style={styles.absolute} blurType="light" blurAmount={5} />
-      )}
+      <BlurView style={styles.absolute} blurType="light" blurAmount={5} />
       <View style={styles.modalContainer}>
         <View style={styles.contentContainer}>
           <TouchableOpacity
@@ -70,7 +61,7 @@ const styles = StyleSheet.create({
   modalContainer: {
     flex: 1,
     backgroundColor: 'rgba(0,0,0,0.5)',
-    filter: Platform.OS === 'android' ? [{ blur: 4 }] : undefined,
+    // filter: Platform.OS === 'android' ? [{ blur: 0 }] : undefined,
     justifyContent: 'flex-end',
   },
   contentContainer: {

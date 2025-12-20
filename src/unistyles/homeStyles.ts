@@ -16,6 +16,8 @@ export const homeStyles = StyleSheet.create(({ colors, device, border }) => ({
     zIndex: 1,
     alignSelf: 'center',
     paddingHorizontal: 10,
+    marginTop: -10,
+    paddingTop: 10,
   },
   animatedText: {
     fontSize: RFValue(10.5),

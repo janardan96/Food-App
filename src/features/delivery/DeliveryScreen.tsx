@@ -46,7 +46,12 @@ const DeliveryScreen = () => {
 
   return (
     <View style={styles.container}>
-      <View style={{ height: Platform.OS === 'android' ? insets.top : 0 }} />
+      <View
+        style={{
+          height: Platform.OS === 'android' ? insets.top : 0,
+          backgroundColor: '#EF6F1E',
+        }}
+      />
       <Animated.View style={moveUpStyle}>
         <Animated.View style={moveUpStyleNotExtrapolate}>
           <Graphics />
